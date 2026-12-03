@@ -225,6 +225,9 @@ textarea.input{resize:vertical;min-height:64px}
 .plan-card.off{opacity:.58}
 .plan-main{flex:1;min-width:0}
 .plan-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.plan-platforms{display:inline-flex;align-items:center;gap:3px}
+.plan-platform-count{font-size:11px;color:var(--muted);font-weight:400}
+.plan-platform-name{font-size:13px}
 .plan-subject{font-size:12.5px;color:var(--ink);margin-top:1px;line-height:1.4}
 .plan-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
 .plan-freq{font-size:12px;color:var(--muted);margin-top:2px}
@@ -581,7 +584,7 @@ table.records tbody tr:hover{background:#fdfaf4}
 .cal-items{display:flex;flex-direction:column;gap:2px;overflow:hidden;flex:1;margin-top:1px}
 .cal-item{display:flex;align-items:center;gap:4px;min-height:15px;border-radius:3px;padding:1px 4px;overflow:hidden;font-size:9.5px;line-height:1.35;color:var(--ink-2)}
 .cal-item i{width:3px;align-self:stretch;border-radius:2px;flex:0 0 3px}
-.cal-item em{font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-item em{font-style:normal;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal-dots{display:none}
 .cal-planmark{font-size:9px;line-height:1.5;min-width:15px;text-align:center;border:1px dashed #c99a5a;border-radius:999px;color:#96631f;background:#fdf6ea;padding:0 4px}
 .cal-legend{display:flex;align-items:center;gap:14px;font-size:10px;color:var(--muted);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-2)}
@@ -624,6 +627,7 @@ table.records tbody tr:hover{background:#fdfaf4}
 .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .label-row .label{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.03em;margin-bottom:0}
 .checkline{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-top:2px}
+.merge-line{margin-top:7px}
 
 /* ---------- 计划页：收起说明 ---------- */
 .plans-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;box-shadow:var(--shadow);margin-bottom:14px}
@@ -740,6 +744,72 @@ body.reminder-open{overflow:hidden}
   .reminder-item-time{margin-left:17px}
   .reminder-go{margin-left:auto}
 }
+/* 平台排序 / 日历状态 */
+.plat-pick-wrap{position:relative;flex:0 0 168px;display:flex}
+.plat-pick-wrap .plat-pick{flex:1;min-width:0;width:100%}
+.plat-pick.sorting{padding-bottom:31px}
+.pp-move{position:absolute;right:5px;bottom:5px;z-index:3;display:flex;gap:3px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:var(--shadow)}
+.pp-arrow{width:22px;height:20px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.pp-arrow:hover{background:var(--accent-soft);color:var(--accent-deep)}
+.sort-note{font-size:11px;color:#8a6a3f;background:#fdf6ea;border:1px dashed #ead9bb;border-radius:8px;padding:5px 9px;margin-bottom:7px}
+.next-plan{margin-top:5px;font-size:10.5px;color:#8a6a3f;line-height:1.55;display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.next-plan-label{font-size:9px;line-height:1.7;color:#96631f;background:#fbf0dc;border-radius:999px;padding:0 6px;letter-spacing:.06em}
+.next-plan.empty{color:var(--muted)}
+.next-plan .link-btn{font-size:10.5px}
+.cal-today-btn{margin-left:6px;padding:3px 8px;font-size:10px}
+.cal-legend{flex-wrap:wrap}
+.cal-cell.status-done{background:#f4eee5;border-color:#e4dacd}
+.cal-cell.status-done .cal-day{color:#8b8176}
+.cal-cell.status-done .cal-item{opacity:.55}
+.cal-cell.status-done .cal-dots{opacity:.55}
+.cal-cell.status-todo{background:#fffefb;border-color:var(--line-2);box-shadow:none}
+.cal-cell.status-todo .cal-day{color:var(--ink-2);font-weight:400}
+.cal-cell.status-overdue{background:#fbeee8;border-color:#d89a89;box-shadow:inset 0 0 0 1px #e7b7aa}
+.cal-cell.status-overdue .cal-day{color:#a5493a;font-weight:600}
+.cal-cell.sel{border-color:var(--accent)}
+.cal-status{font-size:8.5px;line-height:1.7;padding:0 5px;border-radius:999px;white-space:nowrap;font-weight:500}
+.cal-status.done{background:#eee7db;color:#8b8176}
+.cal-status.todo{background:#eee7db;color:#776d61;font-weight:500}
+.cal-status.overdue{background:#f6d7d1;color:#a5493a;font-weight:600}
+.cal-plan-todo{display:flex;align-items:center;gap:4px;min-height:17px;border-radius:4px;padding:1px 4px;font-size:9.5px;line-height:1.35;background:#fffefb;border:1px dashed #d8cbbb;overflow:hidden}
+.cal-plan-todo .todo-box{width:7px;height:7px;flex:0 0 7px;border:1px solid #b8aa98;border-radius:2px;background:#fff}
+.cal-plan-todo em{font-style:normal;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.cal-plan-todo small{font-size:8.5px;color:var(--muted);flex:0 0 auto}
+.cal-plan-platforms,.cal-item-platforms{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto}
+.cal-plan-platforms i,.cal-item-platforms i{width:5px;height:5px;border-radius:50%;display:block;flex:0 0 5px}
+.mc-platforms{display:inline-flex;align-items:center;gap:2px;margin-right:4px;vertical-align:middle}
+.mc-platforms i{width:5px;height:5px;border-radius:50%;display:block}
+.pc-platforms{display:inline-flex;align-items:center;gap:3px;margin-right:2px}
+.pc-platforms i{width:6px;height:6px;border-radius:50%;display:block}
+.cal-cell.status-overdue .cal-plan-todo{border-color:#c98374;background:#fff7f4}
+.cal-cell.status-overdue .todo-box{border-color:#b3453c}
+.plan-chip.todo{border-color:var(--line-2);background:#fffefb;color:var(--muted)}
+.plan-chip.overdue{border-color:#d89a89;background:#fbeee8;color:#a5493a}
+@media (max-width:840px){
+  .plat-pick-wrap{flex-basis:156px}
+  .cal-legend .muted{display:none}
+  .cal-status{font-size:8px;padding:0 3px}
+  .cal-status.done{display:none}
+  .cal-today-btn{font-size:9.5px;padding:2px 7px}
+}
+.desktop-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line-2)}
+.desktop-row:last-of-type{border-bottom:0}
+.desktop-row > div{flex:1;min-width:0}
+.desktop-row strong{display:block;font-size:12.5px}
+.desktop-row p{margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.6}
+.desktop-row .btn{flex:0 0 auto}
+.dash-module{position:relative}
+.dash-module > .section{margin-top:0}
+.dash-module + .dash-module{margin-top:16px}
+.dash-stats .dash-module{margin-top:0;min-width:0}
+.dash-stats .dash-module > .card{height:100%}
+.module-tools{position:absolute;top:-8px;right:0;z-index:4;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 8px;box-shadow:var(--shadow);font-size:10px;color:var(--muted)}
+.module-x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:11px;line-height:1;padding:3px 5px;border-radius:999px}
+.module-x:hover{background:#f3e8da;color:var(--accent-deep)}
+.dash-module.is-hidden{border:1px dashed #d8c8b2;border-radius:12px;min-height:92px;background:#fbf7ef}
+.dash-module.is-hidden .module-tools{top:6px;right:6px}
+.module-hidden{display:grid;place-items:center;height:92px;font-size:11px;color:var(--muted)}
+.dash-edit-note{font-size:11px;color:#8a6a3f;background:#fdf6ea;border:1px dashed #ead9bb;border-radius:8px;padding:6px 10px;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -783,6 +853,7 @@ body.reminder-open{overflow:hidden}
         <p id="pageSub"></p>
       </div>
       <div class="topbar-actions">
+        <button class="btn small hidden" id="dashEditBtn" data-action="dash-edit">编辑模块</button>
         <button class="chip-btn hidden" id="dueChip" data-action="set-view" data-view="plans">
           <span class="pulse"></span><span id="dueChipText"></span>
         </button>
@@ -847,6 +918,7 @@ function splitTags(value){
    ========================================================= */
 const STORAGE_KEY = 'illustrator-ledger-v1';
 const NAV_VIEWS = ['dashboard','updates','plans','archive'];
+const DASH_MODULES = ['kpis', 'platforms', 'types', 'tags', 'upcoming'];
 const DEFAULT_TYPES = [
   {name:'图文', color:'#5f7f5b'},
   {name:'视频', color:'#b5532f'},
@@ -941,7 +1013,7 @@ function blankState(){
     tags: [],
     posts: [],
     plans: [],
-    settings: { lastPlatform: 'xhs', weekStart: 1, navOrder: NAV_VIEWS.slice(), soundOn: true },
+    settings: { lastPlatform: 'xhs', weekStart: 1, navOrder: NAV_VIEWS.slice(), soundOn: true, cardOrder: ['all', 'xhs', 'douyin', 'bili', 'x', 'weibo'], hiddenModules: [] },
     backups: [],
     notified: {}
   };
@@ -1008,7 +1080,8 @@ function normalize(raw){
       time: isTime(p.time) ? p.time : '20:00',
       lead: p.lead == null ? 30 : Math.max(0, Math.min(43200, Math.round(Number(p.lead) || 0))),
       note: String(p.note || '').slice(0, 200),
-      active: p.active !== false
+      active: p.active !== false,
+      merge: p.merge !== false
     };
   }) : [];
 
@@ -1033,11 +1106,25 @@ function normalize(raw){
   if (!ids.has(String(settings.lastPlatform))) settings.lastPlatform = platforms[0].id;
   if (settings.weekStart !== 0 && settings.weekStart !== 1) settings.weekStart = 1;
   settings.soundOn = settings.soundOn !== false;
+  settings.hiddenModules = Array.isArray(settings.hiddenModules)
+    ? Array.from(new Set(settings.hiddenModules.map(String).filter(id => DASH_MODULES.includes(id))))
+    : [];
   const savedNav = Array.isArray(settings.navOrder) ? settings.navOrder : [];
   const cleanNav = [];
   savedNav.forEach(v => { if (NAV_VIEWS.includes(v) && !cleanNav.includes(v)) cleanNav.push(v); });
   NAV_VIEWS.forEach(v => { if (!cleanNav.includes(v)) cleanNav.push(v); });
   settings.navOrder = cleanNav;
+  const rawCards = Array.isArray(settings.cardOrder) ? settings.cardOrder : ['all'].concat(platforms.map(p => p.id));
+  const cleanCards = [];
+  rawCards.forEach(v => {
+    const key = String(v);
+    if ((key === 'all' || ids.has(key)) && !cleanCards.includes(key)) cleanCards.push(key);
+  });
+  if (!cleanCards.includes('all')) cleanCards.unshift('all');
+  platforms.forEach(p => { if (!cleanCards.includes(p.id)) cleanCards.push(p.id); });
+  settings.cardOrder = cleanCards;
+  const platformMap = new Map(platforms.map(p => [p.id, p]));
+  platforms = cleanCards.filter(v => v !== 'all').map(id => platformMap.get(id)).filter(Boolean);
   return {
     version: 1,
     platforms,
@@ -1116,6 +1203,8 @@ const ui = {
   filters: { platform: '', type: '', tag: '', q: '', from: '', to: '' },
   selectedPostIds: new Set(),
   updatesMode: 'calendar',
+  sortPlatforms: false,
+  dashEdit: false,
   recordLimit: 100,
   calMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   calSelected: null,
@@ -1239,6 +1328,64 @@ function planPostedOn(plan, dateStr){
   return state.posts.some(p => p.platformId === plan.platformId && p.date === dateStr);
 }
 
+function planSubject(plan){
+  return plan.title || plan.type || '更新计划';
+}
+
+function planAtOnDate(plan, dateStr){
+  const d = parseDS(dateStr);
+  const hm = String(plan.time || '20:00').split(':').map(Number);
+  d.setHours(hm[0] || 0, hm[1] || 0, 0, 0);
+  return d;
+}
+
+function nextPlanInfo(platformId){
+  const now = new Date();
+  let best = null;
+  state.plans.filter(p => p.active !== false && (!platformId || p.platformId === platformId)).forEach(plan => {
+    let at = nextOccurrence(plan, now);
+    let guard = 0;
+    while (at && planPostedOn(plan, ds(at)) && guard < 10) {
+      at = nextOccurrence(plan, addDays(at, 1));
+      guard++;
+    }
+    if (at && (!best || at < best.at)) best = {plan, at};
+  });
+  return best;
+}
+
+function calendarPostGroups(posts, platformId){
+  if (platformId) return posts.map(post => ({key: 'p:' + post.id, post, posts: [post]}));
+  const map = new Map();
+  const groups = [];
+  posts.forEach(post => {
+    const key = post.groupId ? 'g:' + post.groupId : 'p:' + post.id;
+    if (!map.has(key)) {
+      const group = {key, post, posts: []};
+      map.set(key, group);
+      groups.push(group);
+    }
+    map.get(key).posts.push(post);
+  });
+  return groups;
+}
+
+function calendarPlanGroups(plans, platformId){
+  if (platformId) return plans.map(plan => ({key: 'p:' + plan.id, plan, plans: [plan]}));
+  const map = new Map();
+  const groups = [];
+  plans.forEach(plan => {
+    const key = (plan.groupId && plan.merge !== false) ? 'g:' + plan.groupId : 'p:' + plan.id;
+    if (!map.has(key)) {
+      const group = {key, plan, plans: []};
+      map.set(key, group);
+      groups.push(group);
+    }
+    map.get(key).plans.push(plan);
+  });
+  return groups;
+}
+
 function pendingToday(){
   const now = new Date();
   const today = todayDS();
@@ -1360,6 +1507,30 @@ function download(filename, content, mime){
   setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
+function copyText(text, okMessage){
+  const done = () => toast(okMessage || '已复制');
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    ta.remove();
+    if (ok) done();
+    else toast('复制失败，请手动选择文本');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
 function platformBadge(pl){
   return '<span class="badge"><i class="dot" style="background:' + esc(pl.color) + '"></i>' + esc(pl.name) + '</span>';
 }
@@ -1447,13 +1618,37 @@ function renderDashboard(){
       }).join('') + '</div>'
     : '<div class="empty"><b>还没有更新计划</b>设一个固定节奏，到点提醒你</div>';
 
-  return '<div class="kpis">' + kpis + '</div>'
-    + '<div class="section"><div class="section-title"><h2>各平台状态</h2><span>本月更新次数 · 每一格是一天，亮起就是当天更新了</span></div><div class="plat-grid">' + platformCards + '</div></div>'
-    + '<div class="section dash-stats">'
-    +   '<div class="card"><div class="card-head"><h2>内容类型</h2><span class="hint">全部记录</span></div>' + renderTypeStats() + '</div>'
-    +   '<div class="card"><div class="card-head"><h2>标签</h2><span class="hint">全部记录</span></div>' + renderTagStats() + '</div>'
-    +   '<div class="card"><div class="card-head"><h2>接下来</h2><a class="link-btn" href="#" data-action="set-view" data-view="plans">管理计划</a></div>' + upHTML + '</div>'
-    + '</div>';
+  const hiddenModules = new Set(Array.isArray(state.settings.hiddenModules) ? state.settings.hiddenModules : []);
+  const module = (id, label, content) => {
+    const isHidden = hiddenModules.has(id);
+    if (isHidden && !ui.dashEdit) return '';
+    if (isHidden) {
+      return '<div class="dash-module is-hidden" data-module="' + id + '">'
+        + '<div class="module-tools"><span>' + label + '</span><button class="module-x" data-action="toggle-module" data-id="' + id + '">恢复</button></div>'
+        + '<div class="module-hidden">已隐藏</div></div>';
+    }
+    return '<div class="dash-module" data-module="' + id + '">'
+      + (ui.dashEdit ? '<div class="module-tools"><span>' + label + '</span><button class="module-x" data-action="toggle-module" data-id="' + id + '" aria-label="隐藏' + label + '">✕</button></div>' : '')
+      + content + '</div>';
+  };
+  const hiddenCount = hiddenModules.size;
+  const editNote = ui.dashEdit && hiddenCount
+    ? '<div class="dash-edit-note">已隐藏 ' + hiddenCount + ' 个模块 · <button class="link-btn" data-action="restore-modules">全部恢复</button></div>'
+    : '';
+  const statsVisible = ui.dashEdit || ['types', 'tags', 'upcoming'].some(id => !hiddenModules.has(id));
+  const statsHTML = statsVisible
+    ? '<div class="section dash-stats">'
+      + module('types', '内容类型', '<div class="card"><div class="card-head"><h2>内容类型</h2><span class="hint">全部记录</span></div>' + renderTypeStats() + '</div>')
+      + module('tags', '标签', '<div class="card"><div class="card-head"><h2>标签</h2><span class="hint">全部记录</span></div>' + renderTagStats() + '</div>')
+      + module('upcoming', '接下来', '<div class="card"><div class="card-head"><h2>接下来</h2><a class="link-btn" href="#" data-action="set-view" data-view="plans">管理计划</a></div>' + upHTML + '</div>')
+      + '</div>'
+    : '';
+
+  return (hiddenCount === DASH_MODULES.length ? '<div class="card"><div class="empty">所有模块都隐藏了，点右上角「' + (ui.dashEdit ? '完成编辑' : '编辑模块') + '」恢复。</div></div>' : '')
+    + editNote
+    + module('kpis', '数据概览', '<div class="kpis">' + kpis + '</div>')
+    + module('platforms', '各平台状态', '<div class="section"><div class="section-title"><h2>各平台状态</h2><span>本月更新次数 · 每一格是一天，亮起就是当天更新了</span></div><div class="plat-grid">' + platformCards + '</div></div>')
+    + statsHTML;
 }
 
 function renderMonthHeat(platformId, monthDate, color){
@@ -1701,25 +1896,34 @@ function weekBoxesHTML(platformId, color){
 function renderPlatformPicks(monthStart, monthEnd, platformId){
   const monthAll = state.posts.filter(p => inRange(p, monthStart, monthEnd));
   const activeCount = new Set(monthAll.map(p => p.platformId)).size;
-  const allCard = '<button class="plat-pick' + (!platformId ? ' on' : '') + '" data-action="pick-platform" data-id="">'
+  const arrowsFor = token => '<span class="pp-move"><button type="button" class="pp-arrow" data-action="move-card" data-token="' + esc(token) + '" data-dir="-1" aria-label="左移" title="左移">‹</button><button type="button" class="pp-arrow" data-action="move-card" data-token="' + esc(token) + '" data-dir="1" aria-label="右移" title="右移">›</button></span>';
+  const wrap = (card, token) => '<div class="plat-pick-wrap' + (ui.sortPlatforms ? ' sorting' : '') + '">' + card + (ui.sortPlatforms ? arrowsFor(token) : '') + '</div>';
+
+  const allCard = '<button class="plat-pick' + (!platformId ? ' on' : '') + (ui.sortPlatforms ? ' sorting' : '') + '" data-action="pick-platform" data-id="" data-card-token="all" draggable="true" title="点击查看 · 拖动排序">'
     + '<span class="pp-top"><i class="dot" style="background:linear-gradient(135deg,#c2603f,#7c5ca8)"></i><span class="pp-name">全部平台</span></span>'
     + '<span class="pp-count"><b>' + monthAll.length + '</b><small>次 · 本月</small></span>'
     + '<span class="pp-meta">' + (monthAll.length ? activeCount + ' 个平台有更新' : '这个月还没发') + '</span>'
     + weekBoxesHTML(null, 'var(--accent)')
     + '</button>';
 
-  const cards = state.platforms.map(pl => {
+  const byToken = {all: wrap(allCard, 'all')};
+  state.platforms.forEach(pl => {
     const list = monthAll.filter(p => p.platformId === pl.id);
     const last = lastPostOf(pl.id);
     const meta = last ? '最近 ' + relDay(last) : '还没有记录';
-    return '<button class="plat-pick' + (platformId === pl.id ? ' on' : '') + '" data-action="pick-platform" data-id="' + esc(pl.id) + '" draggable="true" title="点击查看 · 拖动排序">'
+    const card = '<button class="plat-pick' + (platformId === pl.id ? ' on' : '') + (ui.sortPlatforms ? ' sorting' : '') + '" data-action="pick-platform" data-id="' + esc(pl.id) + '" data-card-token="' + esc(pl.id) + '" draggable="true" title="点击查看 · 拖动排序">'
       + '<span class="pp-top"><i class="dot" style="background:' + esc(pl.color) + '"></i><span class="pp-name">' + esc(pl.name) + '</span></span>'
       + '<span class="pp-count"><b>' + list.length + '</b><small>次 · 本月</small></span>'
       + '<span class="pp-meta">' + meta + '</span>'
       + weekBoxesHTML(pl.id, pl.color)
       + '</button>';
-  }).join('');
-  return '<div class="plat-picks">' + allCard + cards + '</div>';
+    byToken[pl.id] = wrap(card, pl.id);
+  });
+  const order = Array.isArray(state.settings.cardOrder) ? state.settings.cardOrder : ['all'].concat(state.platforms.map(p => p.id));
+  const cards = order.map(token => byToken[token]).filter(Boolean).join('') 
+    + state.platforms.filter(pl => !order.includes(pl.id)).map(pl => byToken[pl.id]).join('');
+  return (ui.sortPlatforms ? '<div class="sort-note">排序中：点卡片右下角的箭头调整顺序，完成后点「完成排序」</div>' : '')
+    + '<div class="plat-picks">' + cards + '</div>';
 }
 
 function renderUpdatesToolbar(monthPosts, platformId, listMode){
@@ -1745,12 +1949,19 @@ function renderUpdatesToolbar(monthPosts, platformId, listMode){
     stats = scope + ' · ' + monthPosts.length + ' 篇 · 活跃 ' + dates.length + ' 天 · 平均间隔 ' + (avg ? avg.toFixed(1) + ' 天' : '—')
       + (topType ? ' · 最常发 ' + esc(topType) : '');
   }
-  const monthNav = listMode ? '' : '<button class="btn small ghost" data-action="cal-today">今天</button>';
+  const monthNav = '';
+  const next = nextPlanInfo(platformId);
+  const nextLine = next
+    ? '<div class="next-plan"><span class="next-plan-label">下次</span> ' + esc(fmtMDW(ds(next.at))) + ' ' + esc(fmtHM(next.at))
+      + (platformId ? '' : ' · ' + esc(platformById(next.plan.platformId).name))
+      + ' · ' + esc(planSubject(next.plan)) + '</div>'
+    : '<div class="next-plan empty">还没有更新计划 · <a href="#" class="link-btn" data-action="set-view" data-view="plans">去设置</a></div>';
   return '<div class="updates-toolbar">'
-    + '<div class="ut-left"><h2>' + (listMode ? '全部记录' : (cur.getFullYear() + ' 年 ' + (cur.getMonth() + 1) + ' 月')) + '</h2><p>' + stats + '</p></div>'
+    + '<div class="ut-left"><h2>' + (listMode ? '全部记录' : (cur.getFullYear() + ' 年 ' + (cur.getMonth() + 1) + ' 月')) + '</h2><p>' + stats + '</p>' + nextLine + '</div>'
     + '<div class="ut-right">'
     + '<div class="segmented"><button class="' + (listMode ? '' : 'on') + '" data-action="updates-mode" data-mode="calendar">日历</button><button class="' + (listMode ? 'on' : '') + '" data-action="updates-mode" data-mode="list">列表</button></div>'
     + monthNav
+    + '<button class="btn small' + (ui.sortPlatforms ? ' primary' : '') + '" data-action="sort-platforms">' + (ui.sortPlatforms ? '完成排序' : '排序') + '</button>'
     + '</div></div>';
 }
 
@@ -1780,17 +1991,52 @@ function renderUpdatesCalendar(platformId){
     const other = d.getMonth() !== cur.getMonth();
     const dayPosts = (postMap[key] || []).slice().sort((a, b) => (a.time || '').localeCompare(b.time || ''));
     const dayPlans = planMap[key] || [];
-    const items = dayPosts.slice(0, 2).map(p => {
+    const unpostedPlans = dayPlans.filter(plan => !planPostedOn(plan, key));
+    let status = '';
+    if (unpostedPlans.length) {
+      status = unpostedPlans.some(plan => planAtOnDate(plan, key) < now) ? 'overdue' : 'todo';
+    } else if (dayPosts.length) {
+      status = 'done';
+    }
+    const platformDot = (p, id) => '<i style="background:' + esc(id ? typeColor(p.type) : platformById(p.platformId).color) + '" title="' + esc(platformById(p.platformId).name) + '"></i>';
+    const postGroups = calendarPostGroups(dayPosts, platformId);
+    const planGroups = calendarPlanGroups(unpostedPlans, platformId);
+    const planItems = planGroups.slice(0, 2).map(group => {
+      const plan = group.plan;
+      const label = planSubject(plan);
+      const names = group.plans.map(p => platformById(p.platformId).name).join(' / ');
+      const groupDots = (group.plans.length > 1 || !platformId)
+        ? '<span class="cal-plan-platforms">' + group.plans.map(p => platformDot(p, platformId)).join('') + '</span>'
+        : '';
+      return '<span class="cal-plan-todo" title="' + esc(label) + ' · ' + esc(plan.time) + ' · ' + esc(names) + '">'
+        + '<i class="todo-box"></i><em>' + esc(label) + '</em>' + groupDots + '<small>' + esc(plan.time) + '</small></span>';
+    }).join('');
+    const postItems = postGroups.slice(0, 2).map(group => {
+      const p = group.post;
       const color = platformId ? typeColor(p.type) : platformById(p.platformId).color;
       const label = p.title || p.type || '未命名';
-      return '<span class="cal-item" style="--ci:' + esc(color) + ';background:' + esc(color) + '18" title="' + esc(label) + ' · ' + esc(p.type) + '">'
-        + '<i style="background:' + esc(color) + '"></i><em>' + esc(label) + '</em></span>';
+      const names = group.posts.map(x => platformById(x.platformId).name).join(' / ');
+      const groupDots = (group.posts.length > 1 || !platformId)
+        ? '<span class="cal-item-platforms">' + group.posts.map(x => platformDot(x, platformId)).join('') + '</span>'
+        : '';
+      return '<span class="cal-item" style="--ci:' + esc(color) + ';background:' + esc(color) + '18" title="' + esc(label) + ' · ' + esc(p.type) + ' · ' + esc(names) + '">'
+        + '<i style="background:' + esc(color) + '"></i><em>' + esc(label) + '</em>' + groupDots + '</span>';
     }).join('');
-    const overflow = dayPosts.length > 2 ? '<span class="cal-more">+' + (dayPosts.length - 2) + '</span>' : '';
+    const planFocus = status === 'todo' || status === 'overdue';
+    const items = planFocus ? planItems : postItems;
+    const overflowCount = planFocus ? planGroups.length - 2 : postGroups.length - 2;
+    const overflow = overflowCount > 0 ? '<span class="cal-more">+' + overflowCount + '</span>' : '';
     const dots = dayPosts.slice(0, 5).map(p => '<i style="background:' + esc(platformId ? typeColor(p.type) : platformById(p.platformId).color) + '"></i>').join('')
-      + dayPlans.slice(0, 2).map(p => '<i class="plan"></i>').join('');
-    cells += '<button type="button" class="cal-cell' + (other ? ' other' : '') + (key === today ? ' today' : '') + (key === ui.calSelected ? ' sel' : '') + '" data-action="cal-select" data-date="' + key + '">'
-      + '<div class="cal-day"><span>' + d.getDate() + '</span>' + (dayPlans.length ? '<span class="cal-planmark" title="' + dayPlans.length + ' 个计划">' + dayPlans.length + '</span>' : '') + '</div>'
+      + planGroups.slice(0, 2).map(() => '<i class="plan"></i>').join('');
+    const statusBadge = status === 'done'
+      ? '<span class="cal-status done">已更</span>'
+      : status === 'todo'
+        ? '<span class="cal-status todo">待办</span>'
+        : status === 'overdue'
+          ? '<span class="cal-status overdue">未更新</span>'
+          : '';
+    cells += '<button type="button" class="cal-cell' + (other ? ' other' : '') + (key === today ? ' today' : '') + (key === ui.calSelected ? ' sel' : '') + (status ? ' status-' + status : '') + '" data-action="cal-select" data-date="' + key + '">'
+      + '<div class="cal-day"><span>' + d.getDate() + '</span>' + statusBadge + '</div>'
       + '<div class="cal-items">' + items + overflow + '</div>'
       + '<div class="cal-dots">' + dots + '</div>'
       + '</button>';
@@ -1802,7 +2048,8 @@ function renderUpdatesCalendar(platformId){
     + '<div class="cal-week">' + Array.from({length:7}, (_, i) => '<div>周' + wdCN((ws + i) % 7) + '</div>').join('') + '</div>'
     + '<div class="cal-grid">' + cells + '</div>'
     + '<div class="cal-legend"><span><i class="solid" style="background:' + (platformId ? 'var(--accent)' : '#7c5ca8') + '"></i>' + (platformId ? '内容类型' : '平台') + '</span>'
-    + '<span><i class="ring"></i>计划</span><span class="muted">点某天，用「记一笔」补记</span></div>'
+    + '<span><i class="ring"></i>计划</span><span class="muted">暗=已更新 · 徽标=待办 · 红=未更新</span>'
+    + '<button class="btn small ghost cal-today-btn" data-action="cal-today">定位今天</button></div>'
     + '</div>';
 }
 
@@ -1811,9 +2058,6 @@ function renderMonthCards(monthPosts, platformId){
   const shown = (selected ? monthPosts.filter(p => p.date === selected) : monthPosts.slice())
     .sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
   const title = selected ? fmtMDW(selected) : '本月内容';
-  const sub = selected
-    ? (shown.length ? shown.length + ' 篇 · 当天' : '这天还没有记录')
-    : (shown.length ? '共 ' + shown.length + ' 篇' : '这个月还没有记录');
 
   let dayPlans = [];
   if (selected) {
@@ -1822,20 +2066,37 @@ function renderMonthCards(monthPosts, platformId){
     dayPlans = state.plans.filter(p => p.active !== false && (!platformId || p.platformId === platformId)
       && planOccurrences(p, d0, d1).length);
   }
+  const pendingPlans = dayPlans.filter(plan => !planPostedOn(plan, selected));
+  const shownGroups = calendarPostGroups(shown, platformId);
+  const pendingGroups = calendarPlanGroups(pendingPlans, platformId);
+  const sub = selected
+    ? (shown.length ? shownGroups.length + ' 条内容 · 当天' : '这天还没有记录') + (pendingGroups.length ? ' · ' + pendingGroups.length + ' 个待办' : '')
+    : (shown.length ? '共 ' + shownGroups.length + ' 条内容' : '这个月还没有记录');
 
-  const cards = shown.map(p => {
+  const cards = shownGroups.map(group => {
+    const p = group.post;
     const color = platformId ? typeColor(p.type) : platformById(p.platformId).color;
-    const meta = [platformId ? '' : platformById(p.platformId).name, p.time].filter(Boolean).join(' · ');
+    const groupDots = group.posts.length > 1
+      ? '<span class="mc-platforms">' + group.posts.map(x => '<i style="background:' + esc(platformById(x.platformId).color) + '" title="' + esc(platformById(x.platformId).name) + '"></i>').join('') + '</span>'
+      : '';
+    const meta = [group.posts.length > 1 ? group.posts.length + ' 个平台' : (platformId ? '' : platformById(p.platformId).name), p.time].filter(Boolean).join(' · ');
     return '<button class="month-card" data-action="edit-post" data-id="' + esc(p.id) + '">'
       + '<span class="mc-date">' + p.date.slice(5).replace('-', '/') + '<small>周' + wdCN(parseDS(p.date).getDay()) + '</small></span>'
       + '<span class="mc-stripe" style="background:' + esc(color) + '"></span>'
-      + '<span class="mc-body"><strong>' + (p.title ? esc(p.title) : '<span class="muted">未命名记录</span>') + '</strong><small>' + esc(meta) + '</small></span>'
+      + '<span class="mc-body"><strong>' + (p.title ? esc(p.title) : '<span class="muted">未命名记录</span>') + '</strong><small>' + groupDots + esc(meta) + '</small></span>'
       + '<span class="mc-type" style="color:' + esc(typeColor(p.type)) + '">' + esc(p.type) + '</span>'
       + '</button>';
   }).join('');
 
-  const planHTML = dayPlans.length
-    ? '<div class="day-plans">' + dayPlans.map(plan => '<span class="plan-chip"><i class="dot" style="background:' + esc(platformById(plan.platformId).color) + '"></i>' + esc(plan.time) + ' · ' + (plan.type ? esc(plan.type) : '不限') + '</span>').join('') + '</div>'
+  const planHTML = pendingGroups.length
+    ? '<div class="day-plans">' + pendingGroups.map(group => {
+        const plan = group.plan;
+        const overdue = group.plans.some(p => planAtOnDate(p, selected) < new Date());
+        const groupDots = group.plans.length > 1
+          ? '<span class="pc-platforms">' + group.plans.map(p => '<i style="background:' + esc(platformById(p.platformId).color) + '" title="' + esc(platformById(p.platformId).name) + '"></i>').join('') + '</span>'
+          : '<i class="dot" style="background:' + esc(platformById(plan.platformId).color) + '"></i>';
+        return '<span class="plan-chip ' + (overdue ? 'overdue' : 'todo') + '">' + groupDots + esc(plan.time) + ' · ' + esc(planSubject(plan)) + '</span>';
+      }).join('') + '</div>'
     : '';
 
   return '<aside class="month-panel"><div class="month-head">'
@@ -1890,36 +2151,68 @@ function notifState(){
 function renderPlans(){
   const ns = notifState();
   const canNotify = (typeof Notification !== 'undefined') && Notification.permission === 'granted';
-  const cards = state.plans.map(plan => {
+  const planGroups = [];
+  const planGroupMap = new Map();
+  state.plans.forEach(plan => {
+    const key = plan.groupId || ('single:' + plan.id);
+    if (!planGroupMap.has(key)) {
+      const group = {key, plans: []};
+      planGroupMap.set(key, group);
+      planGroups.push(group);
+    }
+    planGroupMap.get(key).plans.push(plan);
+  });
+  const cards = planGroups.map(group => {
+    const plans = group.plans;
+    const plan = plans[0];
+    const activePlan = plans.find(p => p.active !== false) || plan;
     const pl = platformById(plan.platformId);
-    const paused = plan.active === false;
-    const st = paused ? {cls:'', text:'已暂停 · 开启后恢复提醒', next:null} : planStatus(plan);
+    const paused = plans.every(p => p.active === false);
+    const st = paused ? {cls:'', text:'已暂停 · 开启后恢复提醒', next:null} : planStatus(activePlan);
     const badge = st.cls === 'late' ? 'late' : st.cls === 'warn' ? 'warn' : st.cls === 'ok' ? 'ok' : '';
+    const platformDots = plans.map(p => '<i class="dot" style="background:' + esc(platformById(p.platformId).color) + '" title="' + esc(platformById(p.platformId).name) + '"></i>').join('');
+    const platformLabel = plans.length > 1
+      ? '<span class="plan-platform-count">' + plans.length + ' 个平台</span>'
+      : '<span class="plan-platform-name">' + esc(pl.name) + '</span>';
+    const toggle = plans.length > 1
+      ? '<label class="switch" title="启用/暂停整组"><input type="checkbox" data-plan-group-toggle="' + esc(group.key) + '"' + (paused ? '' : ' checked') + '><span></span></label>'
+      : '<label class="switch" title="启用/暂停"><input type="checkbox" data-plan-toggle="' + esc(plan.id) + '"' + (paused ? '' : ' checked') + '><span></span></label>';
+    const del = plans.length > 1
+      ? '<button class="icon-btn" data-action="plan-del-group" data-key="' + esc(group.key) + '" title="删除整组">✕</button>'
+      : '<button class="icon-btn" data-action="plan-del" data-id="' + esc(plan.id) + '" title="删除">✕</button>';
     return '<div class="plan-card' + (paused ? ' off' : '') + '" style="--plan-color:' + esc(pl.color) + '">'
-      + '<div class="plan-main"><div class="plan-title"><i class="dot" style="background:' + esc(pl.color) + '"></i>' + esc(pl.name)
+      + '<div class="plan-main"><div class="plan-title"><span class="plan-platforms">' + platformDots + '</span>' + platformLabel
       + (plan.type ? '<span class="tag" style="background:' + typeColor(plan.type) + '18;color:' + typeColor(plan.type) + '">' + esc(plan.type) + '</span>' : '')
       + '</div>'
       + (plan.title ? '<div class="plan-subject">' + esc(plan.title) + '</div>' : '')
       + (plan.tags ? '<div class="plan-tags">' + splitTags(plan.tags).slice(0, 4).map(tag => '<span class="tag" style="background:' + tagColor(tag) + '14;color:' + tagColor(tag) + '">#' + esc(tag) + '</span>').join('') + '</div>' : '')
-      + '<div class="plan-freq">' + planText(plan) + (Number(plan.lead) > 0 ? ' · ' + leadText(plan.lead) : '') + '</div>'
+      + '<div class="plan-freq">' + planText(plan) + (Number(plan.lead) > 0 ? ' · ' + leadText(plan.lead) : '') + (plans.length > 1 ? (plan.merge !== false ? ' · 合并显示' : ' · 分开显示') : '') + '</div>'
       + '<div class="plan-next"><span class="badge ' + badge + '">' + esc(st.text) + '</span>'
       + (plan.note ? '<span class="muted" style="font-size:11.5px">' + esc(plan.note) + '</span>' : '')
       + '</div></div>'
-      + '<div class="plan-actions"><label class="switch" title="启用/暂停"><input type="checkbox" data-plan-toggle="' + esc(plan.id) + '"' + (paused ? '' : ' checked') + '><span></span></label>'
-      + '<button class="icon-btn" data-action="plan-edit" data-id="' + esc(plan.id) + '" title="编辑">✎</button>'
-      + '<button class="icon-btn" data-action="plan-del" data-id="' + esc(plan.id) + '" title="删除">✕</button></div>'
+      + '<div class="plan-actions">' + toggle
+      + '<button class="icon-btn" data-action="plan-edit" data-id="' + esc(plan.id) + '" title="编辑' + (plans.length > 1 ? '整组' : '') + '">✎</button>'
+      + del + '</div>'
       + '</div>';
   }).join('');
 
-  const adherence = state.plans.filter(p => p.active !== false).map(plan => {
-    const occ = planOccurrences(plan, addDays(startOfDay(new Date()), -27), new Date());
-    const dates = Array.from(new Set(occ.map(d => ds(d))));
-    if (!dates.length) return '';
-    const hit = dates.filter(d => planPostedOn(plan, d)).length;
-    const pct = Math.round(hit / dates.length * 100);
-    return '<div class="adh-row"><span>' + esc(platformById(plan.platformId).name) + '</span>'
+  const adherence = planGroups.map(group => {
+    const active = group.plans.filter(p => p.active !== false);
+    if (!active.length) return '';
+    let totalDates = 0;
+    let totalHit = 0;
+    active.forEach(plan => {
+      const occ = planOccurrences(plan, addDays(startOfDay(new Date()), -27), new Date());
+      const dates = Array.from(new Set(occ.map(d => ds(d))));
+      totalDates += dates.length;
+      totalHit += dates.filter(d => planPostedOn(plan, d)).length;
+    });
+    if (!totalDates) return '';
+    const pct = Math.round(totalHit / totalDates * 100);
+    const label = group.plans.length > 1 ? group.plans.length + ' 个平台' : platformById(group.plans[0].platformId).name;
+    return '<div class="adh-row"><span>' + esc(label) + '</span>'
       + '<div class="adh-track"><div class="adh-fill" style="width:' + pct + '%"></div></div>'
-      + '<span class="adh-num">' + hit + '/' + dates.length + '</span></div>';
+      + '<span class="adh-num">' + totalHit + '/' + totalDates + '</span></div>';
   }).filter(Boolean).join('');
 
   return '<div class="plans-bar">'
@@ -2263,9 +2556,18 @@ function renderArchive(){
     + '<form id="platformForm" class="platform-add"><input class="input" name="name" placeholder="添加平台，例如：Lofter" maxlength="20"><input type="color" name="color" value="#7d8f69" aria-label="颜色"><button class="btn small" type="submit">添加</button></form>'
     + '<p class="form-note">删除平台前，需要先逐条删除或改到别的平台；有记录时不会允许直接删除。</p>'
     + '</div>'
+    + '<div class="card" style="grid-column:1/-1"><div class="card-head"><h2>桌面客户端设置</h2><span class="hint">网页本身没有系统权限</span></div>'
+    + '<div class="desktop-row"><div><strong>最小化到托盘</strong><p>用 Pake 重新打包时加上托盘参数；之后点关闭会收进系统托盘，点托盘图标恢复。想启动后直接藏在托盘，再加 <code>--start-to-tray</code>。</p></div><button class="btn small" data-action="copy-pake-command">复制打包参数</button></div>'
+    + '<div class="desktop-row"><div><strong>开机自启动</strong><p>把客户端的快捷方式放进 Windows「启动」文件夹即可；也可以在 PakePlus 的打包配置里开启开机自启动。</p></div><button class="btn small" data-action="copy-startup-path">复制启动文件夹路径</button></div>'
+    + '<p class="form-note">这两项必须由桌面客户端（Pake/Tauri）实现，网页里的设置无法直接改系统；当前 HTML 里只提供打包参数和路径。</p>'
+    + '</div>'
     + '<div class="card" style="grid-column:1/-1"><div class="card-head"><h2>使用说明</h2></div><ul class="usage">'
     + '<li>「记一笔」记录已经发布的内容；「计划」用来设定固定更新节奏。</li>'
+    + '<li>总览右上角「编辑模块」可以暂时叉掉不用的模块，之后点「编辑模块」再恢复。</li>'
     + '<li>总览看每个平台本月数量、最近一次、平均间隔；「更新」页按平台看日历和内容卡。</li>'
+    + '<li>新建计划时勾选「全部平台日历合并成一条」，同一内容会合并显示并带上各平台图标。</li>'
+    + '<li>更新页点「排序」可用箭头调整平台顺序，全部平台卡片也可以一起排序。</li>'
+    + '<li>日历里暗色=已更新，徽标=待办，红色=过期未更新；右下角「定位今天」可以回到当天。</li>'
     + '<li>内容类型和标签在「记一笔」里直接点选；新类型 / 新标签会自动配色，也可以随时增删。</li>'
     + '<li>桌面悬浮窗在「计划」页或右上角打开，适合边画画边看今日待发。</li>'
     + '<li>数据和备份都只在本机浏览器。换浏览器、清理缓存前，先导出 <code>.json</code>。</li>'
@@ -2694,7 +2996,8 @@ function openPlan(id){
     time: '20:00',
     lead: 30,
     note: '',
-    active: true
+    active: true,
+    merge: true
   };
   const planSiblings = plan && plan.groupId ? state.plans.filter(x => x.groupId === plan.groupId && x.id !== plan.id) : [];
   if (!p.type && state.types[0]) p.type = state.types[0].name;
@@ -2731,7 +3034,8 @@ function openPlan(id){
     + '<div class="modal-head"><div><h2>' + (plan ? '编辑计划' : '新建更新计划') + '</h2><p>' + (plan ? '修改这条更新计划' : '定个日子，到点提醒') + '</p></div><button class="icon-btn" data-action="close-modal" aria-label="关闭">✕</button></div>'
     + '<form id="planForm" class="compose" data-id="' + (plan ? esc(plan.id) : '') + '">'
     + '<div class="compose-block"><div class="label-row"><span class="label">' + (plan ? '平台' : '发到（可多选）') + '</span>'
-    + (!plan ? '<button type="button" class="link-btn" data-action="select-all-platforms">全选</button>' : '') + '</div><div class="choices">' + platformChoices + '</div></div>'
+    + (!plan ? '<button type="button" class="link-btn" data-action="select-all-platforms">全选</button>' : '') + '</div><div class="choices">' + platformChoices + '</div>'
+    + '<label class="checkline merge-line"><input type="checkbox" name="mergePlan"' + (p.merge !== false ? ' checked' : '') + '> 全部平台日历里合并成一条，后面显示各平台图标</label></div>'
     + '<input class="compose-title" type="text" name="title" maxlength="80" placeholder="这次打算发什么？" value="' + esc(p.title || '') + '">'
     + '<div class="compose-block"><div class="label-row"><span class="label">内容类型</span><button type="button" class="chip-add" data-action="type-add-toggle">＋ 新类型</button></div>'
     + '<div class="chip-grid" id="typeChips">' + typeChipsHTML(p.type) + '</div>'
@@ -2795,7 +3099,8 @@ function submitPlan(form){
     date: planDate || todayDS(),
     time: String(fd.get('time') || '20:00'),
     lead: leadMinutes,
-    note: String(fd.get('note') || '').trim()
+    note: String(fd.get('note') || '').trim(),
+    merge: String(fd.get('mergePlan') || '') === 'on'
   };
   if (mode === 'weekly' && !weekdays.length) { toast('至少选一个星期几'); return; }
   if (mode === 'date' && !planDate) { toast('选一个更新日期'); return; }
@@ -2909,11 +3214,17 @@ const VIEW_META = {
 };
 
 function render(){
+  if (ui.view !== 'dashboard') ui.dashEdit = false;
   applyNavOrder();
   const meta = VIEW_META[ui.view] || VIEW_META.dashboard;
   $('#pageTitle').textContent = meta[0];
   $('#pageSub').textContent = meta[1];
   $$('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === ui.view));
+  const dashBtn = $('#dashEditBtn');
+  if (dashBtn) {
+    dashBtn.classList.toggle('hidden', ui.view !== 'dashboard' || !state.posts.length);
+    dashBtn.textContent = ui.dashEdit ? '完成编辑' : '编辑模块';
+  }
   const navCount = $('#navRecordCount');
   if (navCount) navCount.textContent = state.posts.length ? String(state.posts.length) : '';
 
@@ -2944,6 +3255,7 @@ function setView(view){
   if (view === 'records') { view = 'updates'; ui.updatesMode = 'list'; }
   if (view === 'calendar') { view = 'updates'; ui.updatesMode = 'calendar'; }
   ui.view = view;
+  if (view !== 'dashboard') ui.dashEdit = false;
   render();
   window.scrollTo({top: 0, behavior: 'instant'});
 }
@@ -2952,7 +3264,7 @@ function setView(view){
    17. 事件
    ========================================================= */
 let dragNavView = '';
-let dragPlatformId = '';
+let dragCardToken = '';
 let suppressUntil = 0;
 
 function clearDropMarks(){
@@ -2974,17 +3286,28 @@ function moveNavItem(fromView, toView, before){
   toast('导航顺序已保存');
 }
 
-function movePlatformItem(fromId, toId, before){
-  if (!fromId || !toId || fromId === toId) return;
-  const from = state.platforms.findIndex(p => p.id === fromId);
-  const to = state.platforms.findIndex(p => p.id === toId);
+function syncPlatformsFromCards(){
+  const map = new Map(state.platforms.map(p => [p.id, p]));
+  const order = Array.isArray(state.settings.cardOrder) ? state.settings.cardOrder : [];
+  const ordered = order.filter(token => token !== 'all').map(id => map.get(id)).filter(Boolean);
+  state.platforms.forEach(p => { if (!ordered.includes(p)) ordered.push(p); });
+  state.platforms = ordered;
+}
+
+function moveCardToken(fromToken, toToken, before){
+  if (!fromToken || !toToken || fromToken === toToken) return;
+  if (!Array.isArray(state.settings.cardOrder)) state.settings.cardOrder = ['all'].concat(state.platforms.map(p => p.id));
+  const order = state.settings.cardOrder;
+  const from = order.indexOf(fromToken);
+  const to = order.indexOf(toToken);
   if (from < 0 || to < 0) return;
-  const item = state.platforms.splice(from, 1)[0];
-  const idx = state.platforms.findIndex(p => p.id === toId);
-  state.platforms.splice(before ? idx : idx + 1, 0, item);
+  order.splice(from, 1);
+  const idx = order.indexOf(toToken);
+  order.splice(before ? idx : idx + 1, 0, fromToken);
+  syncPlatformsFromCards();
   saveState();
   render();
-  toast('平台顺序已保存');
+  toast('平台卡片顺序已保存');
 }
 
 document.addEventListener('dragstart', function(e){
@@ -2998,13 +3321,13 @@ document.addEventListener('dragstart', function(e){
     }
     return;
   }
-  const card = e.target.closest && e.target.closest('.plat-pick[data-id]');
-  if (card && card.dataset.id) {
-    dragPlatformId = card.dataset.id;
+  const card = e.target.closest && e.target.closest('.plat-pick[data-card-token]');
+  if (card && card.dataset.cardToken) {
+    dragCardToken = card.dataset.cardToken;
     card.classList.add('dragging');
     if (e.dataTransfer) {
       e.dataTransfer.effectAllowed = 'move';
-      try { e.dataTransfer.setData('text/plain', dragPlatformId); } catch (err) { /* ignore */ }
+      try { e.dataTransfer.setData('text/plain', dragCardToken); } catch (err) { /* ignore */ }
     }
   }
 });
@@ -3021,8 +3344,8 @@ document.addEventListener('dragover', function(e){
     if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
     return;
   }
-  const card = e.target.closest && e.target.closest('.plat-pick[data-id]');
-  if (card && card.dataset.id && dragPlatformId && card.dataset.id !== dragPlatformId) {
+  const card = e.target.closest && e.target.closest('.plat-pick[data-card-token]');
+  if (card && card.dataset.cardToken && dragCardToken && card.dataset.cardToken !== dragCardToken) {
     e.preventDefault();
     clearDropMarks();
     const r = card.getBoundingClientRect();
@@ -3047,16 +3370,16 @@ document.addEventListener('drop', function(e){
     suppressUntil = Date.now() + 250;
     return;
   }
-  const card = e.target.closest && e.target.closest('.plat-pick[data-id]');
-  if (card && card.dataset.id && dragPlatformId && card.dataset.id !== dragPlatformId) {
+  const card = e.target.closest && e.target.closest('.plat-pick[data-card-token]');
+  if (card && card.dataset.cardToken && dragCardToken && card.dataset.cardToken !== dragCardToken) {
     e.preventDefault();
     const r = card.getBoundingClientRect();
     const before = e.clientX < r.left + r.width / 2;
-    const from = dragPlatformId;
-    const to = card.dataset.id;
-    dragPlatformId = '';
+    const from = dragCardToken;
+    const to = card.dataset.cardToken;
+    dragCardToken = '';
     clearDropMarks();
-    movePlatformItem(from, to, before);
+    moveCardToken(from, to, before);
     suppressUntil = Date.now() + 250;
   }
 });
@@ -3065,7 +3388,7 @@ document.addEventListener('dragend', function(e){
   clearDropMarks();
   $$('.dragging').forEach(el => el.classList.remove('dragging'));
   dragNavView = '';
-  dragPlatformId = '';
+  dragCardToken = '';
   suppressUntil = Date.now() + 200;
 });
 
@@ -3300,6 +3623,52 @@ document.addEventListener('click', function(e){
     return;
   }
 
+  if (action === 'dash-edit') {
+    ui.dashEdit = !ui.dashEdit;
+    render();
+    return;
+  }
+
+  if (action === 'toggle-module') {
+    const id = el.dataset.id;
+    if (!DASH_MODULES.includes(id)) return;
+    const hidden = new Set(Array.isArray(state.settings.hiddenModules) ? state.settings.hiddenModules : []);
+    if (hidden.has(id)) hidden.delete(id);
+    else hidden.add(id);
+    state.settings.hiddenModules = Array.from(hidden);
+    saveState();
+    render();
+    return;
+  }
+
+  if (action === 'restore-modules') {
+    state.settings.hiddenModules = [];
+    saveState();
+    render();
+    return;
+  }
+
+  if (action === 'sort-platforms') {
+    ui.sortPlatforms = !ui.sortPlatforms;
+    render();
+    return;
+  }
+
+  if (action === 'move-card') {
+    const token = el.dataset.token;
+    const dir = Number(el.dataset.dir) || 0;
+    const order = Array.isArray(state.settings.cardOrder) ? state.settings.cardOrder : [];
+    const idx = order.indexOf(token);
+    const to = idx + dir;
+    if (idx < 0 || to < 0 || to >= order.length) return;
+    order[idx] = order[to];
+    order[to] = token;
+    syncPlatformsFromCards();
+    saveState();
+    render();
+    return;
+  }
+
   if (action === 'updates-mode') {
     ui.updatesMode = el.dataset.mode === 'list' ? 'list' : 'calendar';
     ui.selectedPostIds.clear();
@@ -3403,6 +3772,17 @@ document.addEventListener('click', function(e){
     return;
   }
 
+  if (action === 'plan-del-group') {
+    const key = el.dataset.key;
+    const plans = state.plans.filter(p => (p.groupId || ('single:' + p.id)) === key);
+    if (!plans.length) return;
+    if (!confirm('删除这组计划？\n共 ' + plans.length + ' 个平台 · ' + (plans[0].title || planText(plans[0])))) return;
+    const ids = new Set(plans.map(p => p.id));
+    state.plans = state.plans.filter(p => !ids.has(p.id));
+    saveState(); render(); toast('整组计划已删除');
+    return;
+  }
+
   if (action === 'notif-permission') {
     if (!('Notification' in window)) { toast('这个浏览器不支持桌面通知，页面提醒仍可用'); return; }
     try {
@@ -3449,6 +3829,16 @@ document.addEventListener('click', function(e){
   if (action === 'export-ics') { exportICS(); return; }
   if (action === 'export-md') { exportMD(); return; }
 
+  if (action === 'copy-pake-command') {
+    copyText('pake https://你的网页地址 --name ArtLog --show-system-tray --hide-on-close', '已复制打包参数，重新打包后生效');
+    return;
+  }
+
+  if (action === 'copy-startup-path') {
+    copyText('%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup', '已复制启动文件夹路径，按 Win+R 粘贴打开');
+    return;
+  }
+
   if (action === 'restore-backup') {
     const idx = Number(el.dataset.idx);
     const b = state.backups[idx];
@@ -3473,6 +3863,7 @@ document.addEventListener('click', function(e){
     if (n > 0) { alert('「' + pl.name + '」还有 ' + n + ' 条记录。\n请先在「记录」里删掉或改到别的平台，再删除这个平台。'); return; }
     if (!confirm('删除平台「' + pl.name + '」？')) return;
     state.platforms = state.platforms.filter(p => p.id !== pl.id);
+    if (Array.isArray(state.settings.cardOrder)) state.settings.cardOrder = state.settings.cardOrder.filter(token => token !== pl.id);
     state.plans = state.plans.filter(p => p.platformId !== pl.id);
     if (ui.filters.platform === pl.id) ui.filters.platform = '';
     if (state.settings.lastPlatform === pl.id) state.settings.lastPlatform = state.platforms[0] ? state.platforms[0].id : '';
@@ -3514,7 +3905,9 @@ document.addEventListener('submit', function(e){
     const color = String(fd.get('color') || '#c2603f');
     if (!name) { toast('给平台起个名字'); return; }
     if (state.platforms.some(p => p.name === name)) { toast('已经有同名平台了'); return; }
-    state.platforms.push({id: uid(), name, color});
+    const newId = uid();
+    state.platforms.push({id: newId, name, color});
+    if (Array.isArray(state.settings.cardOrder)) state.settings.cardOrder.push(newId);
     saveState(); render(); toast('已添加平台「' + name + '」');
     return;
   }
@@ -3553,6 +3946,13 @@ document.addEventListener('change', function(e){
   if (t.matches('[data-plan-toggle]')) {
     const plan = state.plans.find(p => p.id === t.dataset.planToggle);
     if (plan) { plan.active = t.checked; saveState(); render(); }
+    return;
+  }
+  if (t.matches('[data-plan-group-toggle]')) {
+    const key = t.dataset.planGroupToggle;
+    const plans = state.plans.filter(p => (p.groupId || ('single:' + p.id)) === key);
+    plans.forEach(plan => { plan.active = t.checked; });
+    saveState(); render();
     return;
   }
   if (t.name === 'freqMode') {
